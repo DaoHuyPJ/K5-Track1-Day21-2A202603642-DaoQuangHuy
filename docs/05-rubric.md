@@ -26,7 +26,7 @@ Act as an AI Evaluation Expert. Help me define an evaluation rubric.
 
 1. Pick the 3-5 most important quality criteria for this task and explain why each matters.
 2. For each criterion, define observable pass/fail conditions.
-3. Use a 0-2 scale: 0 = Fail, 1 = Partial, 2 = Pass, with one good and one bad example each.
+3. Use a 0-2 scale: 0 = Fail, 1 = Partial, 2 = Pass, with one good and one bad example each. Each failure type must belong to exactly ONE level (e.g. "accepts a time not on the schedule" is either 0 or 1, never both).
 4. List critical failures that must never be hidden by an average score.
 5. For each criterion recommend ONE evaluation method: Exact Match, Code-based rule, LLM-as-a-Judge,
    or Human. Prefer deterministic methods. Use LLM-as-a-Judge only where rules are not enough.
@@ -71,5 +71,7 @@ Return only the CSV block.
 Kiểm Giám khảo trước khi tin nó (làm ở Bước 4, khi đã có reply của v1): tự chấm tay 8 reply trước, chưa nhìn điểm của Giám khảo. So hai cột. Khớp dưới 6/8 (bản 90 phút: dưới 4/5) thì sửa câu chữ rubric và chấm lại. Nhìn thêm phân bố điểm: Judge cho “2” gần như mọi reply vẫn có thể khớp cao khi phần lớn reply đều tốt, nên 8 ca tay nên có cả reply tốt lẫn reply hỏng. Ngoài lab, đội làm thật đo bằng Cohen’s kappa trên hàng trăm ca và so với mức hai người chấm khớp nhau, như ví dụ Shopify (0,02 → 0,61, hai chuyên gia 0,69). Đây là chuyện Shopify trong buổi present, thu nhỏ lại: ai chấm máy chấm?
 
 Tránh: viết ngưỡng sau khi đã thấy kết quả; dùng Judge chấm cả những trường so khớp được bằng công thức.
+
+Mẹo từ lần chạy thử: nếu một kiểu lỗi khớp cả mô tả mức 0 lẫn mức 1, Judge và người chấm sẽ chọn khác nhau. Bản chạy thử chỉ khớp 4/8 vì lý do này. Mỗi kiểu lỗi chỉ được nằm ở đúng một mức.
 
 Xong khi: `3-rubric.md` có tiêu chí, thang 0–2 kèm ví dụ, danh sách lỗi nghiêm trọng, cách chấm từng tiêu chí, quality bar, luật Ship/Iterate/Revert, và đã được commit; `prompts/judge.md` đã lưu.

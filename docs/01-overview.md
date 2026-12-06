@@ -22,6 +22,8 @@ Bạn đi qua 5 bước, mỗi bước tạo ra một artifact mà bước sau d
 
 Đây không phải đường một chiều. Ground truth mơ hồ thì quay lại sửa Task. Giám khảo chấm sai thì quay lại sửa Rubric. Quay lại là bình thường, miễn ghi lại.
 
+Đối chiếu với slide: Bước 2 gộp Tasks và Expected Outcomes; Bước 3 gộp Criteria/Rubric, Graders và Quality Threshold. Khi chọn tiêu chí, rà đủ bốn chiều chất lượng trong slide: Correctness, Experience, Reliability & Safety, Efficiency.
+
 | Phần | Bạn làm gì | Điểm |
 |---|---|---|
 | §1 Task | Một nhiệm vụ cụ thể, có input, output, ràng buộc, ca biên | 10 |
@@ -43,16 +45,16 @@ Một nguyên tắc cho cả bài:
 |---|---|---|
 | Evaluation gap | Khoảng hở giữa “demo chạy tốt” và “chứng minh được nó tốt” | Video 01, present |
 | Test case / Dataset | Một tình huống kiểm thử có input và đầu ra mong đợi / tập các ca có chủ đích | Video 04 |
-| Ground truth, golden output | Đầu ra đúng, chốt trước khi chạy, để so | Video 04 |
+| Ground truth, golden output | Đầu ra đúng, chốt trước khi chạy, để so (slide gọi là Expected Outcomes) | Video 04, present |
 | Rubric | Luật chấm, rõ tới mức hai người chấm ra cùng kết luận | Video 04 |
 | Quality bar | Ngưỡng chất lượng tối thiểu để phát hành, viết bằng số | Video 04, 05 |
-| Critical failure | Lỗi không được phép xảy ra, đếm riêng, không để con số trung bình che đi | Present (99% illusion) |
+| Critical failure | Lỗi mức nghiêm trọng cao (severity) không được phép xảy ra, đếm riêng, không để con số trung bình che đi | Present (99% illusion) |
 | Code-based grader | Chấm bằng luật hoặc công thức khi đúng sai xác định được | Present |
 | LLM-as-a-Judge | Nhờ một model khác chấm theo rubric, dùng cho phần cần đánh giá ngôn ngữ | Present |
 | Error analysis | Đọc đầu ra thật để biết AI hỏng ở đâu, rồi mới quyết định đo gì | Video 06 |
-| Regression | Thay đổi mới làm hỏng thứ trước đây đang chạy tốt | Video 05 |
+| Regression | Thay đổi mới làm hỏng thứ trước đây đang chạy tốt | Video 05, present |
 | Ship / Iterate / Revert | Ba nhánh quyết định viết sẵn trước khi xem kết quả | Video 05 |
-| Offline eval / Online eval | Chạy lại bộ ca cố định mỗi lần thay đổi / theo dõi lượt dùng thật | Video 03 |
+| Offline eval / Online eval | Chạy lại bộ ca cố định mỗi lần thay đổi / theo dõi lượt dùng thật (slide: release gate / production monitoring) | Video 03, present |
 
 ## Chuẩn bị (trước giờ lab, 5 phút)
 

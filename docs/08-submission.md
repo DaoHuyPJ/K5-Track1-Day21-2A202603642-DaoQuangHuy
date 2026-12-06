@@ -90,6 +90,7 @@ Năm bước ở trên là bản rút gọn của một playbook dùng được 
 
 - Improve không chỉ bằng prompt: đổi model, sửa nguồn tri thức (RAG), sửa tool hay workflow, thêm guardrail và đường lùi. Các kỹ thuật tự tối ưu prompt như DSPy hay GEPA chỉ đáng dùng khi đã có bộ eval tin được, vì chúng tối ưu đúng theo con số bộ eval đưa ra.
 - Chạy mỗi phiên bản nhiều lần: kết quả model dao động giữa các lần chạy, chênh vài điểm có thể chỉ là nhiễu (video 05).
+- Chấm hành động, không chỉ lời nói: lab chỉ chấm trường trích xuất và câu trả lời. Với agent có gọi tool (đặt vé thật), cần thêm outcome, trajectory và tool-use evaluation như Part 04 của slide.
 - Online eval: lấy mẫu lượt dùng thật, chấm tiếp, và đưa kiểu lỗi mới về dataset (video 03).
 
 Mỗi artifact dùng cho việc gì:
