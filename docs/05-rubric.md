@@ -53,9 +53,9 @@ Chốt quality bar. Viết ra ba thứ, bằng số:
    - Tốt lên: ví dụ “tỷ lệ ca đạt tăng ít nhất 10 điểm %”. Chênh 1–2 ca trên 20 ca có thể chỉ là nhiễu giữa các lần chạy.
 3. Vì sao chọn mức này: sai một lần thì khách mất gì? (video 05: ngưỡng tính từ cái giá người dùng trả mỗi lần hỏng)
 
-Commit `3-rubric.md` lên repo ngay bây giờ, trước khi chạy v1. Lịch sử commit là bằng chứng bạn chốt ngưỡng trước khi xem kết quả. Đây là “không dời cột gôn sau khi bóng đã bay”.
+Commit `ngay-21/3-rubric.md` lên repo ngay bây giờ, trước khi chạy v1. Lịch sử commit là bằng chứng bạn chốt ngưỡng trước khi xem kết quả. Đây là “không dời cột gôn sau khi bóng đã bay”.
 
-Dựng Giám khảo. Lưu prompt này vào `prompts/judge.md`:
+Dựng Giám khảo. Lưu prompt này vào `ngay-21/prompts/judge.md`:
 
 ```text
 You are a strict evaluator. Score each AI reply using ONLY this rubric:
@@ -74,4 +74,4 @@ Tránh: viết ngưỡng sau khi đã thấy kết quả; dùng Judge chấm c�
 
 Mẹo từ lần chạy thử: nếu một kiểu lỗi khớp cả mô tả mức 0 lẫn mức 1, Judge và người chấm sẽ chọn khác nhau. Bản chạy thử chỉ khớp 4/8 vì lý do này. Mỗi kiểu lỗi chỉ được nằm ở đúng một mức.
 
-Xong khi: `3-rubric.md` có tiêu chí, thang 0–2 kèm ví dụ, danh sách lỗi nghiêm trọng, cách chấm từng tiêu chí, quality bar, luật Ship/Iterate/Revert, và đã được commit; `prompts/judge.md` đã lưu.
+Xong khi: `ngay-21/3-rubric.md` có tiêu chí, thang 0–2 kèm ví dụ, danh sách lỗi nghiêm trọng, cách chấm từng tiêu chí, quality bar, luật Ship/Iterate/Revert, và đã được commit; `ngay-21/prompts/judge.md` đã lưu.

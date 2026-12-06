@@ -58,4 +58,4 @@ Soát lại kết quả AI đưa:
 
 Tránh: nhiệm vụ viết như mục tiêu kinh doanh (“tăng hài lòng khách”); đầu ra là “câu trả lời phù hợp”.
 
-Xong khi: `1-task.md` có mô tả nhiệm vụ, bảng input, bảng output (trường, giá trị hợp lệ), ràng buộc, ít nhất 5 ca biên.
+Xong khi: `ngay-21/1-task.md` có mô tả nhiệm vụ, bảng input, bảng output (trường, giá trị hợp lệ), ràng buộc, ít nhất 5 ca biên.

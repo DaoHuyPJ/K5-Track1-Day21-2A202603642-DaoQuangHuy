@@ -1,6 +1,6 @@
 # 4 · Kết quả v1 và phân tích lỗi
 
-Theo [Bước 4](docs/06-run.md), lưu output cùng cột điểm trong `results/v1.csv`.
+Theo [Bước 4](../docs/06-run.md), lưu output cùng cột điểm trong `ket-qua/v1.csv`.
 
 ## Kết quả theo tiêu chí và nhóm tình huống
 

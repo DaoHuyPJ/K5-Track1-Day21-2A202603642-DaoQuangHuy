@@ -8,7 +8,7 @@ dataset (input + expected) → App v1 → actual output → graders (công thứ
 
 Chạy v1:
 
-1. Mở Chat App mới, dán prompt v1. Lưu nguyên văn prompt vào `prompts/app-v1.md`.
+1. Mở Chat App mới, dán prompt v1. Lưu nguyên văn prompt vào `ngay-21/prompts/app-v1.md`.
 2. Gửi input theo lô, mỗi lô 8–10 ca, kèm tin nhắn này:
 
 ```text
@@ -20,7 +20,7 @@ Bọc mọi trường chữ trong dấu ngoặc kép. Không giải thích thêm
 [dán các dòng: id | input]
 ```
 
-3. Gộp kết quả các lô thành `results/v1.csv`, dùng header mẫu trong [results/README.md](../results/README.md). Khi import vào Google Sheets, bỏ chọn “Convert text to numbers, dates, and formulas” (hoặc định dạng các cột date, time là Plain text) để ngày và giờ được so như chuỗi. Đặt cạnh dataset trong một sheet (cùng thứ tự id, hoặc dùng VLOOKUP theo id).
+3. Gộp kết quả các lô thành `ket-qua/v1.csv`, dùng header mẫu trong [ket-qua/README.md](../ket-qua/README.md). Khi import vào Google Sheets, bỏ chọn “Convert text to numbers, dates, and formulas” (hoặc định dạng các cột date, time là Plain text) để ngày và giờ được so như chuỗi. Đặt cạnh dataset trong một sheet (cùng thứ tự id, hoặc dùng VLOOKUP theo id).
 
 Chấm:
 
@@ -54,8 +54,10 @@ Soát lại:
 
 - Mở 3 ca trong mỗi nhóm lỗi AI đưa ra, đọc tận mắt. Ca đó có đúng thuộc nhóm đó không?
 - AI nói “nguyên nhân là X”: trong prompt v1 có bằng chứng cho X không, hay đó là đoán?
-- Có ca hỏng mà ground truth mới là cái sai không? Nếu có, sửa dataset, ghi vào `2-dataset-review.md`, chấm lại ca đó. Đây là vòng quay về Bước 2.
+- Có ca hỏng mà ground truth mới là cái sai không? Nếu có, sửa dataset, ghi vào `ngay-21/2-dataset-review.md`, chấm lại ca đó. Đây là vòng quay về Bước 2.
 
 Tránh: báo cáo một con số trung bình; gọi tên nhóm lỗi mà không có mã ca; tin nguyên văn phần “nguyên nhân” của AI.
 
-Xong khi: `results/v1.csv` có đủ cột điểm; `4-analysis.md` có bảng điểm theo tiêu chí và theo nhóm, số lỗi nghiêm trọng, ít nhất 3 nhóm lỗi kèm mã ca, kết quả kiểm Giám khảo (khớp x/8), và so với quality bar: v1 qua hay chưa.
+Xong khi: `ket-qua/v1.csv` có đủ cột điểm; `ngay-21/4-analysis.md` có bảng điểm theo tiêu chí và theo nhóm, số lỗi nghiêm trọng, ít nhất 3 nhóm lỗi kèm mã ca, kết quả kiểm Giám khảo (khớp x/8), và so với quality bar: v1 qua hay chưa.
+
+**Tự kiểm (bài A):** `python3 scripts/cham_ket_qua.py ket-qua/v1.csv` in độ chính xác từng trường, các reply chứa từ khóa cấm và số ca đạt phần tự động. Dùng để đối chiếu với bảng tính của bạn; reply vẫn chấm theo rubric và Giám khảo.

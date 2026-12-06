@@ -1,6 +1,6 @@
 # 3 · Rubric, graders và quality bar
 
-Điền theo [Bước 3](docs/05-rubric.md). Chốt và commit file này **trước khi chạy v1**.
+Điền theo [Bước 3](../docs/05-rubric.md). Chốt và commit file này **trước khi chạy v1**.
 
 ## Vibe check 5 input
 
