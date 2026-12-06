@@ -10,12 +10,12 @@ Bạn có một tính năng AI. Làm thế nào biết nó chạy ổn khi gặp
 
 1. Từ repo lớp, chọn **Use this template → Create a new repository**. Tạo repo **Public** tên `K5-Track1-Day21-MaHocVien-HoVaTen`, viết không dấu, không cách; ví dụ `K5-Track1-Day21-2501234-NguyenVanAn`. Nếu nút template không có, tạo repo riêng rồi sao chép nội dung repo lớp.
 2. Điền thông tin ở cuối README này. Không đưa dữ liệu thật của khách hoặc thông tin cá nhân của người khác vào repo Public.
-3. Đọc [Đề bài và cách làm](docs/01-overview.md), chọn bài toán ở [Chặng 1](docs/03-task.md). Muốn chắc chắn hoàn thành trong giờ, chọn [bài A: trợ lý đặt vé](docs/02-example.md).
+3. Đọc [Đề bài và cách làm](docs/01-overview.md), chọn bài toán ở [Bước 1](docs/03-task.md). Muốn chắc chắn hoàn thành trong giờ, chọn [bài A: trợ lý đặt vé](docs/02-example.md).
 4. Mở ba cuộc chat riêng: **Trợ lý**, **App** và **Giám khảo**. Chat App không được xem ground truth. Dùng cùng model cho App v1 và v2.
 5. Làm lần lượt các chặng bên dưới. Điền các file ở thư mục gốc; chỉ tạo `results/v1.csv` sau khi đã commit rubric và quality bar.
 6. Nộp link repo Public của bạn tại bài **Lab Submission** trên LMS trước 23:59 cùng ngày học.
 
-| Chặng | Nội dung | Kết quả chính |
+| Bước | Nội dung | Kết quả chính |
 |---|---|---|
 | [1](docs/03-task.md) | Chọn bài toán và định nghĩa task | `1-task.md` |
 | [2](docs/04-dataset.md) | Tạo và tự soát dataset | `2-dataset.csv`, `2-dataset-review.md` |

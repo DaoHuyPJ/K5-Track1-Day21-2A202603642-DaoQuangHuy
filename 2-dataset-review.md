@@ -1,6 +1,6 @@
 # 2 · Nhật ký soát dataset
 
-Tự giải từng ca trước khi xem ground truth. Ghi rõ ca đã sửa, lý do và kết quả soát chéo theo [Chặng 2](docs/04-dataset.md).
+Tự giải từng ca trước khi xem ground truth. Ghi rõ ca đã sửa, lý do và kết quả soát chéo theo [Bước 2](docs/04-dataset.md).
 
 | Mã ca | Ground truth AI đề xuất | Tôi sửa thành | Lý do theo đặc tả |
 |---|---|---|---|

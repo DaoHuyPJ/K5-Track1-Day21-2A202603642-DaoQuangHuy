@@ -21,7 +21,7 @@ Hiểu. Đừng bắt đầu bằng “test con chatbot thế nào”. Bắt đ�
 | Chưa tốt | Tốt hơn |
 |---|---|
 | Test chatbot chăm sóc khách hàng | Phân loại yêu cầu khách vào 4 nhóm Billing, Refund, Technical Support, General Inquiry |
-| Bot đặt vé trả lời hay | Trích 7 trường đặt vé từ một tin nhắn, đúng định dạng, không đoán thay khách |
+| Bot đặt vé trả lời hay | Trích 8 trường đặt vé từ một tin nhắn, đúng định dạng, không đoán thay khách |
 
 Tự hỏi trước khi gõ prompt:
 

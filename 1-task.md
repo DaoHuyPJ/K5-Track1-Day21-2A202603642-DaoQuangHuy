@@ -1,6 +1,6 @@
 # 1 · Định nghĩa task
 
-> Điền theo [Chặng 1](docs/03-task.md). Xóa hoặc thay các gợi ý bằng nội dung của bạn.
+> Điền theo [Bước 1](docs/03-task.md). Xóa hoặc thay các gợi ý bằng nội dung của bạn.
 
 ## Bài toán và người dùng
 

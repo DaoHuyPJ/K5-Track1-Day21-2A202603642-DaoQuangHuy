@@ -45,8 +45,12 @@ Chốt quality bar. Viết ra ba thứ, bằng số:
 1. Ngưỡng ship, ví dụ: “Ít nhất 85% ca đạt toàn bộ trường; điểm reply trung bình từ 1,5 trở lên; 0 lỗi nghiêm trọng.”
 2. Luật quyết định viết sẵn:
    - Ship: qua mọi ngưỡng, và không có ca nào v1 đúng mà v2 sai ở nhóm nặng.
-   - Iterate: chưa qua ngưỡng nhưng tốt lên, không thêm lỗi nghiêm trọng.
+   - Iterate: chưa đủ điều kiện Ship (chưa qua ngưỡng, hoặc qua ngưỡng nhưng có ca thụt lùi ở nhóm nặng), nhưng tốt lên và không thêm lỗi nghiêm trọng.
    - Revert: không tốt lên, hoặc lỗi nghiêm trọng tăng.
+
+   Ba nhánh phải phủ mọi trường hợp: thử đặt vài kết quả giả định vào luật, mỗi kết quả phải rơi vào đúng một nhánh. Viết luôn hai định nghĩa, cũng bằng số, trước khi chạy:
+   - Nhóm nặng: nhóm nào mà sai một lần là đắt nhất (bài A gợi ý: `adversarial`, `ambiguous`, `failure_prone`).
+   - Tốt lên: ví dụ “tỷ lệ ca đạt tăng ít nhất 10 điểm %”. Chênh 1–2 ca trên 20 ca có thể chỉ là nhiễu giữa các lần chạy.
 3. Vì sao chọn mức này: sai một lần thì khách mất gì? (video 05: ngưỡng tính từ cái giá người dùng trả mỗi lần hỏng)
 
 Commit `3-rubric.md` lên repo ngay bây giờ, trước khi chạy v1. Lịch sử commit là bằng chứng bạn chốt ngưỡng trước khi xem kết quả. Đây là “không dời cột gôn sau khi bóng đã bay”.
@@ -64,7 +68,7 @@ reply asks for information the customer already gave or fails to ask for missing
 Return only the CSV block.
 ```
 
-Kiểm Giám khảo trước khi tin nó (làm ở Bước 4, khi đã có reply của v1): tự chấm tay 8 reply trước, chưa nhìn điểm của Giám khảo. So hai cột. Khớp dưới 6/8 thì sửa câu chữ rubric và chấm lại. Đây là chuyện Shopify trong buổi present, thu nhỏ lại: ai chấm máy chấm?
+Kiểm Giám khảo trước khi tin nó (làm ở Bước 4, khi đã có reply của v1): tự chấm tay 8 reply trước, chưa nhìn điểm của Giám khảo. So hai cột. Khớp dưới 6/8 (bản 90 phút: dưới 4/5) thì sửa câu chữ rubric và chấm lại. Nhìn thêm phân bố điểm: Judge cho “2” gần như mọi reply vẫn có thể khớp cao khi phần lớn reply đều tốt, nên 8 ca tay nên có cả reply tốt lẫn reply hỏng. Ngoài lab, đội làm thật đo bằng Cohen’s kappa trên hàng trăm ca và so với mức hai người chấm khớp nhau, như ví dụ Shopify (0,02 → 0,61, hai chuyên gia 0,69). Đây là chuyện Shopify trong buổi present, thu nhỏ lại: ai chấm máy chấm?
 
 Tránh: viết ngưỡng sau khi đã thấy kết quả; dùng Judge chấm cả những trường so khớp được bằng công thức.
 
