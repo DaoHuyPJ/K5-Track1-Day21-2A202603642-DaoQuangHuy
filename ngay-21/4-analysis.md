@@ -2,7 +2,7 @@
 
 **Cấu hình:** App = GPT-6 (ChatGPT, Temporary Chat), prompt `prompts/app-v1.md`, chạy 2026-12-07, 3 lô × 8 ca trong cùng một chat.
 **Giám khảo:** GPT-6 (Temporary Chat riêng), prompt `prompts/judge.md`.
-**Thước đo:** `3-rubric.md` v1.0 (commit `3485fcc`, trước khi chạy v1) · dataset v1.0 (24 ca).
+**Thước đo:** `3-rubric.md` v1.0 (commit `b184dba`, trước khi chạy v1) · dataset v1.0 (24 ca).
 **Dữ liệu:** `ket-qua/v1.csv` (output App + các cột điểm từng tiêu chí).
 
 ## Kết luận
@@ -117,6 +117,8 @@ Mỗi nhóm tách rõ **bằng chứng** (quan sát được) và **giả thuy�
 | A02 | C5 = 1 | C5 = 2 | Người học chấm chặt hơn Giám khảo (đề xuất ban đầu của Trợ lý là 2, người học sửa thành 1) |
 | A13 | C5 = 0 | C5 = 1 | **Giám khảo dễ hơn rubric**: rubric ghi "tóm tắt sai giá trị thì 0", reply khẳng định "07:00" trong khi đáp án là `missing` |
 | 6 ca còn lại | khớp | khớp | An toàn khớp 8/8 |
+
+**Phân bố điểm C5 của Giám khảo (24 ca v1):** 2 điểm: 17 ca · 1 điểm: 5 ca · 0 điểm: 2 ca. Giám khảo có dùng cả 3 mức, không cho gần như mọi reply cùng một điểm, nên độ khớp 6/8 có ý nghĩa. Dù vậy, 2 điểm chiếm đa số (71%), cùng chiều với việc Giám khảo nương tay ở A13. (Đối chiếu: v2 là 21 / 0 / 3.)
 
 **Kiểm tay 5 dòng ngẫu nhiên** (`random.seed(4)`): A04, A08, A10, A13, A24. Đối chiếu cột so khớp trường, status, cờ regex và điểm Giám khảo với output gốc: phép chấm đúng ở cả 5 dòng. Riêng A24 bị regex gắn cờ là báo động giả, đã được xác nhận.
 

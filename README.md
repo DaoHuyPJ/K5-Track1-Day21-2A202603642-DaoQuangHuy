@@ -4,10 +4,12 @@
 |---|---|
 | Họ tên | Đào Quang Huy |
 | Mã HV | 2A202603642 |
-| Bài đã chọn | **A. Trợ lý đặt vé xe** (trích 7 trường đặt vé từ 1 tin nhắn, không đoán thay khách) |
+| Bài đã chọn | **A. Trợ lý đặt vé xe, đặc tả tự viết** (trích 7 trường đặt vé từ 1 tin nhắn, không đoán thay khách). Xem ghi chú bên dưới |
 | Model dùng cho Chat App | **GPT-6** (ChatGPT, Temporary Chat), cùng model cho v1 và v2 |
-| Model Chat Giám khảo | GPT-6 (Temporary Chat riêng), cùng prompt `prompts/judge.md` cho v1 và v2 |
+| Model Chat Giám khảo | GPT-6 (Temporary Chat riêng), cùng prompt `ngay-21/prompts/judge.md` cho v1 và v2 |
 | Ngày chạy v1 / v2 | 2026-12-07 / 2026-12-07 |
+
+> **Ghi chú về đặc tả.** Bài làm dùng đặc tả bài A tự viết ở [`ngay-21/1-task.md`](ngay-21/1-task.md) (nhiều tuyến, có khứ hồi, `status` thay cho `intent`/`missing`), không dùng đặc tả Nhà xe Đồng Hành ở `docs/02-example.md`, vì lúc làm chưa có repo khung. Bài được làm ở repo riêng rồi chuyển sang repo này, giữ nguyên thứ tự commit từng chặng. Vì khác cột, `scripts/cham_ket_qua.py` không áp được; `kiem_dataset.py` và `kiem_nop_bai.py` đều đạt.
 
 ## Trả lời sếp (3 dòng)
 
@@ -35,10 +37,10 @@
 
 | Mục kiểm | Bằng chứng |
 |---|---|
-| Bảo vệ đáp án | Chat App chỉ nhận 3 cột `id, reference_time, message`; đáp án và rubric chỉ gửi cho Chat Giám khảo (chat riêng, Temporary Chat) |
+| Bảo vệ đáp án | Chat App chỉ nhận 3 cột `id, reference_time, input` (trong prompt gọi là `message`); đáp án và rubric chỉ gửi cho Chat Giám khảo (chat riêng, Temporary Chat) |
 | Độ phủ dataset | 6 nhóm (happy_path, variation, ambiguous, failure_prone, out_of_scope, adversarial), phủ 10/10 ca biên của `1-task.md` |
 | Rubric quan sát được | Mỗi mức 0/1/2 mô tả điều nhìn thấy trong output; có ví dụ đạt / chưa đạt / borderline |
 | Kiểm chứng Giám khảo | 8 ca chấm tay: khớp 6/8; 5 dòng ngẫu nhiên kiểm tay; ghi rõ giới hạn (cùng model với App) |
 | Theo dõi lỗi nghiêm trọng | CF1–CF5 tách riêng; một CF là ca trượt, không bù trừ bằng điểm trung bình |
 | So sánh v1/v2 nhất quán | Cùng dataset v1.0, rubric v1.0, model GPT-6, prompt Giám khảo, script chấm |
-| Quyết định theo luật đặt trước | Rubric commit `3485fcc` trước `ket-qua/v1.csv` (`3301e0d`); quyết định Revert áp đúng thứ tự luật ở `3-rubric.md` mục 8 |
+| Quyết định theo luật đặt trước | Rubric commit `b184dba` trước `ket-qua/v1.csv` (`bd23e15`); quyết định Revert áp đúng thứ tự luật ở `3-rubric.md` mục 8 |

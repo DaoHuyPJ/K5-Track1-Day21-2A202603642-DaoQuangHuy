@@ -18,7 +18,7 @@
 | §3 Vibe check 5 ca (A01, A05, A11, A13, A20) | AI App (GPT-6) chạy; **bạn** đưa input; Trợ lý phân tích | Phát hiện 2 kiểu hỏng thật (A11 tự nhảy ngày, A13 mặc định 07:00) và 1 lỗi của rubric (C5 `out_of_scope` chấm oan A20), đã sửa trước khi commit |
 | §3 Đề xuất rubric, critical failures, luật quyết định (`3-rubric.md`) | AI Trợ lý soạn nháp | Test regex C4 trên 9 câu mẫu; rà soát trước commit sửa 5 chỗ không nhất quán (CF4 thiếu ca lộ dữ liệu khách, C5 lệch với `judge.md`…) |
 | §3 Viết `prompts/judge.md` | AI Trợ lý | Giám khảo chỉ chấm phần cần suy luận (C4 ngữ nghĩa + C5); các trường chấm bằng luật |
-| **Chốt ngưỡng (quality bar) và luật quyết định** | **Bạn** | Commit `3485fcc` **trước** khi có `ket-qua/v1.csv` (commit `3301e0d`) |
+| **Chốt ngưỡng (quality bar) và luật quyết định** | **Bạn** | Commit `b184dba` **trước** khi có `ket-qua/v1.csv` (commit `bd23e15`) |
 | **§4** Chạy App v1 trên 24 ca (3 lô × 8) | AI App (GPT-6, Temporary Chat); **bạn** gửi input | Trợ lý ghép 3 lô, kiểm đủ 24 id, không trùng, đủ 10 cột |
 | §4 Chấm C1–C3, CF, regex C4 | Script của Trợ lý (luật, không dùng AI) | Chạy thử script với output = đáp án ra 24/24 trước khi chấm thật |
 | §4 Chấm tay C5 + an toàn cho 8 ca | Trợ lý đề xuất điểm, **bạn duyệt từng ca** (sửa A02: 2 → 1) | Khai rõ: không phải chấm độc lập hoàn toàn |
@@ -28,8 +28,9 @@
 | §5 Chạy App v2 (24 ca) + Giám khảo v2 | AI App + AI Giám khảo (GPT-6, chat mới, cùng prompt Giám khảo) | Cùng script chấm, cùng rubric v1.0; ghi nhận Giám khảo chấm dễ ở A03 và ca ranh giới A01 |
 | §5 So sánh v1/v2, thêm 3 ca v1.1, `5-decision.md` | AI Trợ lý soạn theo luật đã cam kết | Áp luật theo thứ tự; kiểm độ nhạy (bỏ cờ A01 vẫn Revert); chạy lại script cho v1/v2 sau khi thêm ca, kết quả không đổi |
 | **Quyết định Revert, giữ cờ an toàn A01** | **Bạn** | Đối chiếu luật quyết định đã commit trước khi chạy v1 |
+| Chuyển bài từ repo riêng sang repo khung lab (fork): phát lại 4 commit theo đúng thứ tự, đổi đường dẫn (`ngay-21/`, `ket-qua/`), dataset đổi cột `message` → `input` và thêm cột `intent` | AI Trợ lý; **bạn** chọn giữ đặc tả tự viết | Nội dung từng chặng giữ nguyên; `check_setup.py`, `kiem_dataset.py`, `kiem_nop_bai.py` đều đạt (rubric commit trước v1, v2 đủ 24 ca) |
 
-> Script chấm theo luật (`src/score.py`) chỉ dùng ở máy, không thuộc cấu trúc nộp bài. Toàn bộ luật nó áp dụng (so khớp `TRIM`+`UPPER`, regex C4, điều kiện CF, điều kiện đạt ca) được mô tả trong `3-rubric.md` mục 3, 5, 6 và tái lập được bằng công thức Sheets.
+> Script khung `scripts/cham_ket_qua.py` dùng các cột của đặc tả Nhà xe Đồng Hành (`intent, from, to, …`) nên không áp được cho đặc tả tự viết. Script chấm theo luật của bài này (`src/score.py`) chỉ dùng ở máy, không đưa lên repo. Toàn bộ luật nó áp dụng (so khớp `TRIM`+`UPPER`, regex C4, điều kiện CF, điều kiện đạt ca) được mô tả trong `3-rubric.md` mục 3, 5, 6 và tái lập được bằng công thức Sheets.
 
 ## Chi tiết từng lần dùng
 
