@@ -1,6 +1,6 @@
 # 5 · Cải thiện và quyết định
 
-Theo [Chặng 5](docs/07-improve.md), chỉ sửa prompt một lần và chạy lại toàn bộ dataset bằng cùng model và cách chấm.
+Theo [Bước 5](docs/07-improve.md), chỉ sửa prompt một lần và chạy lại toàn bộ dataset bằng cùng model và cách chấm.
 
 ## Thay đổi và bằng chứng
 
@@ -20,4 +20,4 @@ Theo [Chặng 5](docs/07-improve.md), chỉ sửa prompt một lần và chạy 
 
 ## Dataset v1.1
 
-<!-- Ghi ít nhất 2 mã ca mới được bổ sung sau khi so sánh. -->
+<!-- Ghi ít nhất 2 mã ca mới được bổ sung sau khi so sánh. Không tính các ca này vào bảng so v1 và v2. -->

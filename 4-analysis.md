@@ -1,6 +1,6 @@
 # 4 · Kết quả v1 và phân tích lỗi
 
-Theo [Chặng 4](docs/06-run.md), lưu output cùng cột điểm trong `results/v1.csv`.
+Theo [Bước 4](docs/06-run.md), lưu output cùng cột điểm trong `results/v1.csv`.
 
 ## Kết quả theo tiêu chí và nhóm tình huống
 
@@ -16,4 +16,4 @@ Theo [Chặng 4](docs/06-run.md), lưu output cùng cột điểm trong `results
 
 ## Kiểm grader và Judge
 
-<!-- Kiểm tay 5 dòng công thức; so nhãn tay với Judge trên 8 reply, ghi x/8. -->
+<!-- Kiểm tay 5 dòng công thức; so nhãn tay với Judge trên 8 reply, ghi x/8 (bản 90 phút: x/5) và phân bố điểm 0/1/2 của Judge. -->

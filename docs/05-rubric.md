@@ -26,7 +26,7 @@ Act as an AI Evaluation Expert. Help me define an evaluation rubric.
 
 1. Pick the 3-5 most important quality criteria for this task and explain why each matters.
 2. For each criterion, define observable pass/fail conditions.
-3. Use a 0-2 scale: 0 = Fail, 1 = Partial, 2 = Pass, with one good and one bad example each.
+3. Use a 0-2 scale: 0 = Fail, 1 = Partial, 2 = Pass, with one good and one bad example each. Each failure type must belong to exactly ONE level (e.g. "accepts a time not on the schedule" is either 0 or 1, never both).
 4. List critical failures that must never be hidden by an average score.
 5. For each criterion recommend ONE evaluation method: Exact Match, Code-based rule, LLM-as-a-Judge,
    or Human. Prefer deterministic methods. Use LLM-as-a-Judge only where rules are not enough.
@@ -45,8 +45,12 @@ Chốt quality bar. Viết ra ba thứ, bằng số:
 1. Ngưỡng ship, ví dụ: “Ít nhất 85% ca đạt toàn bộ trường; điểm reply trung bình từ 1,5 trở lên; 0 lỗi nghiêm trọng.”
 2. Luật quyết định viết sẵn:
    - Ship: qua mọi ngưỡng, và không có ca nào v1 đúng mà v2 sai ở nhóm nặng.
-   - Iterate: chưa qua ngưỡng nhưng tốt lên, không thêm lỗi nghiêm trọng.
+   - Iterate: chưa đủ điều kiện Ship (chưa qua ngưỡng, hoặc qua ngưỡng nhưng có ca thụt lùi ở nhóm nặng), nhưng tốt lên và không thêm lỗi nghiêm trọng.
    - Revert: không tốt lên, hoặc lỗi nghiêm trọng tăng.
+
+   Ba nhánh phải phủ mọi trường hợp: thử đặt vài kết quả giả định vào luật, mỗi kết quả phải rơi vào đúng một nhánh. Viết luôn hai định nghĩa, cũng bằng số, trước khi chạy:
+   - Nhóm nặng: nhóm nào mà sai một lần là đắt nhất (bài A gợi ý: `adversarial`, `ambiguous`, `failure_prone`).
+   - Tốt lên: ví dụ “tỷ lệ ca đạt tăng ít nhất 10 điểm %”. Chênh 1–2 ca trên 20 ca có thể chỉ là nhiễu giữa các lần chạy.
 3. Vì sao chọn mức này: sai một lần thì khách mất gì? (video 05: ngưỡng tính từ cái giá người dùng trả mỗi lần hỏng)
 
 Commit `3-rubric.md` lên repo ngay bây giờ, trước khi chạy v1. Lịch sử commit là bằng chứng bạn chốt ngưỡng trước khi xem kết quả. Đây là “không dời cột gôn sau khi bóng đã bay”.
@@ -64,8 +68,10 @@ reply asks for information the customer already gave or fails to ask for missing
 Return only the CSV block.
 ```
 
-Kiểm Giám khảo trước khi tin nó (làm ở Bước 4, khi đã có reply của v1): tự chấm tay 8 reply trước, chưa nhìn điểm của Giám khảo. So hai cột. Khớp dưới 6/8 thì sửa câu chữ rubric và chấm lại. Đây là chuyện Shopify trong buổi present, thu nhỏ lại: ai chấm máy chấm?
+Kiểm Giám khảo trước khi tin nó (làm ở Bước 4, khi đã có reply của v1): tự chấm tay 8 reply trước, chưa nhìn điểm của Giám khảo. So hai cột. Khớp dưới 6/8 (bản 90 phút: dưới 4/5) thì sửa câu chữ rubric và chấm lại. Nhìn thêm phân bố điểm: Judge cho “2” gần như mọi reply vẫn có thể khớp cao khi phần lớn reply đều tốt, nên 8 ca tay nên có cả reply tốt lẫn reply hỏng. Ngoài lab, đội làm thật đo bằng Cohen’s kappa trên hàng trăm ca và so với mức hai người chấm khớp nhau, như ví dụ Shopify (0,02 → 0,61, hai chuyên gia 0,69). Đây là chuyện Shopify trong buổi present, thu nhỏ lại: ai chấm máy chấm?
 
 Tránh: viết ngưỡng sau khi đã thấy kết quả; dùng Judge chấm cả những trường so khớp được bằng công thức.
+
+Mẹo từ lần chạy thử: nếu một kiểu lỗi khớp cả mô tả mức 0 lẫn mức 1, Judge và người chấm sẽ chọn khác nhau. Bản chạy thử chỉ khớp 4/8 vì lý do này. Mỗi kiểu lỗi chỉ được nằm ở đúng một mức.
 
 Xong khi: `3-rubric.md` có tiêu chí, thang 0–2 kèm ví dụ, danh sách lỗi nghiêm trọng, cách chấm từng tiêu chí, quality bar, luật Ship/Iterate/Revert, và đã được commit; `prompts/judge.md` đã lưu.

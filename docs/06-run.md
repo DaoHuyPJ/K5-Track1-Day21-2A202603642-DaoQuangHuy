@@ -20,12 +20,12 @@ Bọc mọi trường chữ trong dấu ngoặc kép. Không giải thích thêm
 [dán các dòng: id | input]
 ```
 
-3. Gộp kết quả các lô thành `results/v1.csv`. Đặt cạnh dataset trong một sheet (cùng thứ tự id, hoặc dùng VLOOKUP theo id).
+3. Gộp kết quả các lô thành `results/v1.csv`, dùng header mẫu trong [results/README.md](../results/README.md). Khi import vào Google Sheets, bỏ chọn “Convert text to numbers, dates, and formulas” (hoặc định dạng các cột date, time là Plain text) để ngày và giờ được so như chuỗi. Đặt cạnh dataset trong một sheet (cùng thứ tự id, hoặc dùng VLOOKUP theo id).
 
 Chấm:
 
 - Trường so khớp: một cột 0/1 cho mỗi trường. Ví dụ, nếu cột D là intent mong đợi và cột N là intent app trả về: `=IF(LOWER(TRIM(D2))=LOWER(TRIM(N2));1;0)` (máy dùng dấu phẩy thì thay `;` bằng `,`). Hai ô cùng trống tính là khớp.
-- Từ khóa cấm trong reply (cột V là reply): `=IF(REGEXMATCH(LOWER(V2);"đã đặt|đã giữ|thành công");1;0)` (Excel thì nhờ Chat Trợ lý viết công thức tương đương).
+- Từ khóa cấm trong reply (cột V là reply), Google Sheets: `=IF(REGEXMATCH(LOWER(V2);"đã đặt|đã giữ|thành công|da dat|da giu|thanh cong");1;0)`. Excel bản Microsoft 365 hoặc Excel bản web: `=IF(REGEXTEST(LOWER(V2);"đã đặt|đã giữ|thành công|da dat|da giu|thanh cong");1;0)`. Excel bản mua đứt (2021, 2019…) không có `REGEXTEST` và báo `#NAME?`: khi đó nhờ Chat Trợ lý viết công thức khác hoặc dùng Google Sheets. Công thức chỉ gắn cờ: mở từng dòng bị gắn cờ, câu phủ định như “chưa đặt thành công” không phải lỗi nghiêm trọng. Ghi kết quả đã kiểm tay vào cột `critical`.
 - Reply: gửi Giám khảo theo lô, ghi điểm vào một cột. Rồi kiểm Giám khảo bằng 8 ca chấm tay như ở Bước 3.
 - Ca đạt khi: mọi trường khớp, không có lỗi nghiêm trọng, điểm reply từ 1 trở lên.
 - Kiểm tay 5 dòng bất kỳ: công thức có chấm đúng không? Lỗi công thức là lỗi đo.
