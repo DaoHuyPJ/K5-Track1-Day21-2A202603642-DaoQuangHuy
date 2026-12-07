@@ -1,6 +1,6 @@
 # 5 · Cải thiện và quyết định
 
-Theo [Bước 5](docs/07-improve.md), chỉ sửa prompt một lần và chạy lại toàn bộ dataset bằng cùng model và cách chấm.
+Theo [Bước 5](../docs/07-improve.md), chỉ sửa prompt một lần và chạy lại toàn bộ dataset bằng cùng model và cách chấm.
 
 ## Thay đổi và bằng chứng
 

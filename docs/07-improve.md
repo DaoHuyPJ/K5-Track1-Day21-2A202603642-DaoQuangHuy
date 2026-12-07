@@ -22,8 +22,8 @@ shows the current model is insufficient. Then write prompt v2 that applies only 
 
 Chạy v2:
 
-1. Đọc prompt v2 AI viết. Bỏ những gì không nhắm vào nhóm lỗi bạn chọn. Lưu vào `prompts/app-v2.md`.
-2. Mở Chat App mới (không dùng lại chat v1), cùng model, chạy lại toàn bộ dataset theo đúng cách ở Bước 4. Lưu `results/v2.csv`, chấm bằng đúng công thức và đúng Giám khảo.
+1. Đọc prompt v2 AI viết. Bỏ những gì không nhắm vào nhóm lỗi bạn chọn. Lưu vào `ngay-21/prompts/app-v2.md`.
+2. Mở Chat App mới (không dùng lại chat v1), cùng model, chạy lại toàn bộ dataset theo đúng cách ở Bước 4. Lưu `ket-qua/v2.csv`, chấm bằng đúng công thức và đúng Giám khảo.
 
 Prompt so sánh (Chat Trợ lý):
 
@@ -43,8 +43,8 @@ Never recommend Ship because the average improved if critical failures increased
 
 Soát lại: so lời khuyên của AI với luật bạn đã commit ở Bước 3. Quyết định là của bạn, theo luật đã viết, không theo cảm giác lúc thấy điểm.
 
-Đóng vòng lặp: chọn ít nhất 2 kiểu lỗi mới bạn gặp trong lúc chạy (hoặc ca khó bạn nghĩ ra khi đọc lỗi), viết thành ca mới, thêm vào cuối `2-dataset.csv` với mã mới. Ghi ở `5-decision.md`: “dataset v1.1 thêm ca …”. Ca v1.1 không đưa vào bảng so v1 và v2, để hai bản vẫn được so trên cùng một bộ ca; chúng được dùng từ lần chạy sau. Lần sau ai sửa prompt cũng phải qua các ca này. Lỗi không phải thất bại của eval; lỗi là nguyên liệu của eval.
+Đóng vòng lặp: chọn ít nhất 2 kiểu lỗi mới bạn gặp trong lúc chạy (hoặc ca khó bạn nghĩ ra khi đọc lỗi), viết thành ca mới, thêm vào cuối `ngay-21/2-dataset.csv` với mã mới. Ghi ở `ngay-21/5-decision.md`: “dataset v1.1 thêm ca …”. Ca v1.1 không đưa vào bảng so v1 và v2, để hai bản vẫn được so trên cùng một bộ ca; chúng được dùng từ lần chạy sau. Lần sau ai sửa prompt cũng phải qua các ca này. Lỗi không phải thất bại của eval; lỗi là nguyên liệu của eval.
 
 Tránh: chỉ chạy lại các ca hỏng; đổi cả prompt lẫn model cùng lúc; quyết định Ship khi lỗi nghiêm trọng tăng dù trung bình tăng.
 
-Xong khi: `5-decision.md` có thay đổi đã làm và nhắm vào nhóm lỗi nào, bảng so v1 và v2 (theo tiêu chí, theo nhóm, lỗi nghiêm trọng), danh sách ca cải thiện và ca thụt lùi, quyết định Ship, Iterate hoặc Revert kèm lý do theo luật, và các ca mới thêm vào dataset.
+Xong khi: `ngay-21/5-decision.md` có thay đổi đã làm và nhắm vào nhóm lỗi nào, bảng so v1 và v2 (theo tiêu chí, theo nhóm, lỗi nghiêm trọng), danh sách ca cải thiện và ca thụt lùi, quyết định Ship, Iterate hoặc Revert kèm lý do theo luật, và các ca mới thêm vào dataset.

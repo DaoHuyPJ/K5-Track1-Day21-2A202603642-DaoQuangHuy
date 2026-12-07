@@ -1,6 +1,6 @@
 ## Bước 6 · AI log và nộp (10 phút)
 
-Ghi vào `AI_SUPPORT_LOG.md` việc nào AI làm, việc nào bạn làm, và bạn kiểm lại thế nào. Ví dụ:
+Ghi vào `ngay-21/AI_SUPPORT_LOG.md` việc nào AI làm, việc nào bạn làm, và bạn kiểm lại thế nào. Ví dụ:
 
 | Việc | AI hay bạn? | Kiểm lại thế nào |
 |---|---|---|
@@ -15,60 +15,11 @@ Viết README.md ba dòng để trả lời sếp: v1 đạt bao nhiêu, v2 đ�
 
 ## Cách nộp
 
-Repo của bạn:
+Tên repo, cấu trúc thư mục và cách nộp link trên LMS: xem [SUBMISSION.md](../SUBMISSION.md).
 
-- Tên repo: `K5-Track1-Day21-MãHọcViên-HọVàTên`, viết không dấu, không cách. Ví dụ: học viên Nguyễn Văn An, mã 2501234, đặt tên `K5-Track1-Day21-2501234-NguyenVanAn`.
-- Để Public, để giảng viên mở được.
-- Cấu trúc:
+## Tự soi và chấm điểm
 
-```
-K5-Track1-Day21-2501234-NguyenVanAn/
-├── README.md               ← họ tên, mã HV, bài đã chọn (A/B/C), tên model dùng cho Chat App, 3 dòng trả lời sếp
-├── 1-task.md               ← §1
-├── 2-dataset.csv           ← §2, đã thêm ca mới ở Bước 5
-├── 2-dataset-review.md     ← §2, các ca đã sửa, kết quả soát chéo
-├── 3-rubric.md             ← §3, commit TRƯỚC khi có results/v1.csv
-├── prompts/
-│   ├── app-v1.md
-│   ├── app-v2.md
-│   └── judge.md
-├── results/
-│   ├── v1.csv              ← output v1 và các cột điểm
-│   └── v2.csv
-├── 4-analysis.md           ← §4
-├── 5-decision.md           ← §5
-└── AI_SUPPORT_LOG.md       ← §6
-```
-
-Trình bày bằng đoạn văn, gạch đầu dòng hay bảng đều được. Không đưa dữ liệu thật của khách hay thông tin cá nhân vào repo.
-
-Nộp bài: dán link repo vào bài Lab Submission ngay sau bài này. Link có dạng `https://github.com/ten-github-cua-ban/K5-Track1-Day21-2501234-NguyenVanAn`
-
-Hạn nộp: 23:59 cùng ngày học.
-
-## Tự soi trước khi nộp
-
-| # | Câu hỏi |
-|---|---|
-| 1 | Chat App có bao giờ thấy đáp án không? |
-| 2 | Có ít nhất 20 ca, ít nhất 5 nhóm, và tôi đã sửa ít nhất vài ca ground truth AI tạo sai? |
-| 3 | Rubric còn chữ nào kiểu “phù hợp”, “tốt”, “tự nhiên” mà chưa có điều kiện nhìn thấy được không? |
-| 4 | `3-rubric.md` có commit trước file kết quả v1 không? |
-| 5 | Giám khảo đã được kiểm với nhãn tay chưa, khớp bao nhiêu? |
-| 6 | Lỗi nghiêm trọng có được đếm riêng, không gộp vào trung bình? |
-| 7 | v2 chạy trên toàn bộ dataset, cùng model, cùng cách chấm với v1? |
-| 8 | Quyết định Ship, Iterate hay Revert khớp với luật tôi viết trước? |
-
-## Chấm điểm (100 điểm)
-
-| Phần | Điểm | Đạt khi | Không có điểm khi |
-|---|---|---|---|
-| §1 Task | 10 | Input và output có giá trị hợp lệ rõ, có ràng buộc, ít nhất 5 ca biên | Đầu ra là “câu trả lời hay”; không có ca biên |
-| §2 Dataset | 25 | Ít nhất 20 ca, ít nhất 5 nhóm, ca đa dạng (10); ground truth có dấu vết soát tay: ca đã sửa, lý do (10); soát chéo 5 ca với bạn (5) | Nguyên dataset AI sinh, không sửa ca nào; ca diễn đạt lại nhau |
-| §3 Rubric và graders | 20 | Tiêu chí quan sát được, thang 0–2 có ví dụ (6); lỗi nghiêm trọng tách riêng (4); quality bar bằng số và luật quyết định, commit trước v1 (5); mỗi tiêu chí có cách chấm, ưu tiên luật, Judge đã kiểm với nhãn tay (5) | Ngưỡng viết sau khi có kết quả; Judge chấm mọi thứ; Judge chưa kiểm |
-| §4 Chạy và phân tích | 20 | Bảng điểm theo tiêu chí và theo nhóm (6); lỗi nghiêm trọng đếm riêng (4); ít nhất 3 nhóm lỗi có mã ca (6); tách quan sát và giả thuyết (4) | Chỉ một con số trung bình; nhóm lỗi không có mã ca |
-| §5 Sửa và quyết định | 15 | Thay đổi gắn với nhóm lỗi (4); chạy lại toàn bộ dataset, chỉ ra ca cải thiện và ca thụt lùi (5); quyết định theo luật viết trước (4); thêm ít nhất 2 ca mới vào dataset (2) | Chỉ chạy lại ca hỏng; Ship khi lỗi nghiêm trọng tăng |
-| §6 AI log | 10 | Khai đủ, ranh giới AI và bạn rõ, có kiểm lại | Một dòng “dùng ChatGPT” |
+Câu hỏi tự soi và thang 100 điểm nằm ở [RUBRIC.md](../RUBRIC.md). Chạy `python3 scripts/kiem_nop_bai.py` trước khi nộp.
 
 ## Gợi ý chia thời gian
 

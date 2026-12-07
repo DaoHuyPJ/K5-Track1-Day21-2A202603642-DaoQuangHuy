@@ -38,18 +38,20 @@ id,category,input,[các cột đầu ra mong đợi; bài A: intent,from,to,date
 Quote every text field with double quotes. Do not invent facts not in the Task Definition.
 ```
 
-Lưu khối CSV thành file `2-dataset.csv` (dán vào một trình soạn thảo, lưu với đuôi .csv), rồi mở bằng Google Sheets (File → Import → Upload) hoặc Excel để đọc từng dòng.
+Lưu khối CSV thành file `ngay-21/2-dataset.csv` (dán vào một trình soạn thảo, lưu với đuôi .csv), rồi mở bằng Google Sheets (File → Import → Upload) hoặc Excel để đọc từng dòng.
 
 Soát lại: đây là phần quan trọng nhất của cả bài. Ground truth do AI tạo chưa phải sự thật.
 
 1. Đọc từng ca. Tự trả lời trước khi nhìn cột đáp án, rồi mới so.
-2. Mỗi ca sai: sửa trong file và ghi vào `2-dataset-review.md`: mã ca, AI ghi gì, bạn sửa thành gì, vì sao.
-3. Ca NEEDS_REVIEW: hoặc chốt đáp án và thêm luật vào đặc tả ở `1-task.md`, hoặc bỏ ca.
+2. Mỗi ca sai: sửa trong file và ghi vào `ngay-21/2-dataset-review.md`: mã ca, AI ghi gì, bạn sửa thành gì, vì sao.
+3. Ca NEEDS_REVIEW: hoặc chốt đáp án và thêm luật vào đặc tả ở `ngay-21/1-task.md`, hoặc bỏ ca.
 4. Xóa các ca gần như trùng nhau. Giữ ít nhất 20 ca, ít nhất 5 nhóm.
-5. Soát chéo (5 phút cuối): đổi máy với bạn cùng bàn. Mỗi người chọn 5 ca của bạn kia, tự giải, so với đáp án. Chỗ hai người khác nhau ghi vào `2-dataset-review.md`.
+5. Soát chéo (5 phút cuối): đổi máy với bạn cùng bàn. Mỗi người chọn 5 ca của bạn kia, tự giải, so với đáp án. Chỗ hai người khác nhau ghi vào `ngay-21/2-dataset-review.md`.
 
 Với bài A, chỗ AI hay tạo sai ground truth: tự điền giờ khi khách chỉ nói “chuyến tối”; tính sai “thứ Sáu này”; điền time cho giờ không có trong lịch; ghi missing cho intent không phải `dat_ve`.
 
 Tránh: dùng nguyên dataset AI đưa mà không sửa ca nào. Nếu bạn soát 24 ca mà không thấy lỗi nào, hãy soát lại.
 
-Xong khi: `2-dataset.csv` có ít nhất 20 ca, ít nhất 5 nhóm; `2-dataset-review.md` ghi các ca đã sửa và kết quả soát chéo.
+Xong khi: `ngay-21/2-dataset.csv` có ít nhất 20 ca, ít nhất 5 nhóm; `ngay-21/2-dataset-review.md` ghi các ca đã sửa và kết quả soát chéo.
+
+**Tự kiểm:** `python3 scripts/kiem_dataset.py` phải in `Dataset hợp lệ` (≥ 20 ca, ≥ 5 nhóm, id không trùng). Script không kiểm ground truth đúng hay sai; việc đó là phần soát tay ghi ở `ngay-21/2-dataset-review.md`.
